@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Персонажи Хогвартса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8cc7a;
+      --gold-dark: #8a6820;
+      --bg: #0c0b10;
+      --bg2: #13111a;
+      --bg3: #1a1726;
+      --surface: #1e1b2e;
+      --surface2: #252238;
+      --text: #e8e0d0;
+      --text-dim: #9a8f7a;
+      --gryffindor: #740001;
+      --gryffindor-accent: #d3a625;
+      --slytherin: #1a472a;
+      --slytherin-accent: #aaaaaa;
+      --ravenclaw: #0e1a40;
+      --ravenclaw-accent: #946b2d;
+      --hufflepuff: #ecb939;
+      --hufflepuff-accent: #372e29;
+      --border: rgba(201, 168, 76, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── STARFIELD ── */
+    .stars {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 20% 50%, rgba(60,30,100,0.15) 0%, transparent 70%),
+                  radial-gradient(ellipse at 80% 20%, rgba(30,60,100,0.1) 0%, transparent 60%);
+    }
+    .stars::before, .stars::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(1px 1px at 20px 50px, rgba(255,255,255,0.6), transparent),
+                        radial-gradient(1px 1px at 80px 120px, rgba(255,255,255,0.4), transparent),
+                        radial-gradient(1.5px 1.5px at 150px 30px, rgba(255,255,255,0.5), transparent),
+                        radial-gradient(1px 1px at 250px 90px, rgba(255,255,255,0.3), transparent),
+                        radial-gradient(1px 1px at 340px 170px, rgba(255,255,255,0.5), transparent),
+                        radial-gradient(1.5px 1.5px at 450px 60px, rgba(255,255,255,0.4), transparent),
+                        radial-gradient(1px 1px at 550px 140px, rgba(255,255,255,0.6), transparent),
+                        radial-gradient(1px 1px at 700px 20px, rgba(255,255,255,0.3), transparent),
+                        radial-gradient(1px 1px at 800px 100px, rgba(255,255,255,0.5), transparent),
+                        radial-gradient(1px 1px at 900px 180px, rgba(255,255,255,0.4), transparent),
+                        radial-gradient(1px 1px at 1000px 60px, rgba(255,255,255,0.3), transparent),
+                        radial-gradient(1.5px 1.5px at 1100px 130px, rgba(255,255,255,0.6), transparent),
+                        radial-gradient(1px 1px at 1200px 40px, rgba(255,255,255,0.4), transparent),
+                        radial-gradient(1px 1px at 1350px 160px, rgba(255,255,255,0.5), transparent);
+      background-size: 1400px 200px;
+    }
+    .stars::after {
+      transform: translateY(200px) scaleX(-1);
+      opacity: 0.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative; z-index: 10;
+      text-align: center;
+      padding: 56px 24px 40px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to bottom, rgba(12,11,16,0.8), transparent);
+    }
+
+    .crest {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      text-shadow: 0 0 40px rgba(201,168,76,0.4), 0 2px 4px rgba(0,0,0,0.8);
+      line-height: 1.2;
+    }
+    header h1 span {
+      display: block;
+      font-size: 0.45em;
+      letter-spacing: 0.25em;
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .header-divider {
+      display: flex; align-items: center; gap: 12px;
+      justify-content: center; margin-top: 20px;
+    }
+    .header-divider::before, .header-divider::after {
+      content: ''; flex: 1; max-width: 200px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+    }
+    .header-divider-icon { color: var(--gold); font-size: 1.1rem; }
+
+    /* ── CONTROLS ── */
+    .controls {
+      position: sticky; top: 0; z-index: 20;
+      padding: 16px 24px;
+      background: rgba(12,11,16,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: center;
+    }
+
+    .search-wrap {
+      position: relative; flex: 1; max-width: 340px; min-width: 200px;
+    }
+    .search-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--gold-dark); font-size: 0.9rem; pointer-events: none;
+    }
+    input[type="text"] {
+      width: 100%; padding: 10px 14px 10px 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    input[type="text"]::placeholder { color: var(--text-dim); }
+    input[type="text"]:focus {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+
+    .house-filters {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .house-btn {
+      padding: 8px 16px;
+      border-radius: 5px;
+      border: 1px solid;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .house-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .house-btn:hover::after { opacity: 0.08; }
+    .house-btn:active { transform: scale(0.97); }
+
+    .house-btn.all {
+      border-color: var(--gold-dark);
+      color: var(--gold);
+      background: rgba(201,168,76,0.07);
+    }
+    .house-btn.all.active {
+      background: rgba(201,168,76,0.18);
+      box-shadow: 0 0 12px rgba(201,168,76,0.2);
+    }
+    .house-btn.grif {
+      border-color: #740001;
+      color: #e8a030;
+      background: rgba(116,0,1,0.12);
+    }
+    .house-btn.grif.active {
+      background: rgba(116,0,1,0.3);
+      box-shadow: 0 0 12px rgba(116,0,1,0.35);
+    }
+    .house-btn.sly {
+      border-color: #1a472a;
+      color: #bdbdbd;
+      background: rgba(26,71,42,0.12);
+    }
+    .house-btn.sly.active {
+      background: rgba(26,71,42,0.3);
+      box-shadow: 0 0 12px rgba(26,71,42,0.4);
+    }
+    .house-btn.rav {
+      border-color: #2244aa;
+      color: #8baff0;
+      background: rgba(14,26,64,0.18);
+    }
+    .house-btn.rav.active {
+      background: rgba(14,26,64,0.4);
+      box-shadow: 0 0 12px rgba(34,68,170,0.4);
+    }
+    .house-btn.huf {
+      border-color: #8a6800;
+      color: var(--hufflepuff);
+      background: rgba(236,185,57,0.07);
+    }
+    .house-btn.huf.active {
+      background: rgba(236,185,57,0.15);
+      box-shadow: 0 0 12px rgba(236,185,57,0.25);
+    }
+
+    .count-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      padding: 8px 4px;
+      white-space: nowrap;
+    }
+    .count-badge strong { color: var(--gold); }
+
+    /* ── GRID ── */
+    main {
+      position: relative; z-index: 5;
+      max-width: 1400px; margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(.25,.8,.25,1),
+                  box-shadow 0.28s, border-color 0.28s;
+      animation: cardIn 0.5s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(201,168,76,0.45);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(201,168,76,0.1);
+    }
+
+    /* house accent bar */
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      z-index: 2;
+    }
+    .card.h-grif::before { background: linear-gradient(90deg, #740001, #d3a625); }
+    .card.h-sly::before  { background: linear-gradient(90deg, #1a472a, #aaaaaa); }
+    .card.h-rav::before  { background: linear-gradient(90deg, #0e1a40, #946b2d); }
+    .card.h-huf::before  { background: linear-gradient(90deg, #372e29, #ecb939); }
+    .card.h-none::before { background: linear-gradient(90deg, #333, #555); }
+
+    .img-wrap {
+      width: 100%; aspect-ratio: 3/4; overflow: hidden;
+      position: relative;
+      background: var(--bg3);
+    }
+    .img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      transition: transform 0.5s ease, filter 0.3s;
+      filter: saturate(0.85) brightness(0.95);
+    }
+    .card:hover .img-wrap img {
+      transform: scale(1.06);
+      filter: saturate(1) brightness(1.05);
+    }
+
+    /* dead overlay */
+    .dead-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.0);
+      display: flex; align-items: flex-start; justify-content: flex-end;
+      padding: 12px;
+      pointer-events: none; z-index: 3;
+    }
+    .dead-badge {
+      background: rgba(0,0,0,0.72);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #aaa;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+    .dead-badge.alive {
+      border-color: rgba(201,168,76,0.3);
+      color: var(--gold);
+    }
+
+    .card-body { padding: 16px 18px 18px; }
+    .card-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .card-actor {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.72rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 3px;
+      border: 1px solid;
+    }
+    .tag-house {
+      border-color: rgba(201,168,76,0.3);
+      color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+    .tag-gender {
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 14px;
+      width: 100%; max-width: 560px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 40px rgba(201,168,76,0.08);
+      transform: translateY(30px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(.25,.8,.25,1);
+    }
+    .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+
+    .modal-img {
+      width: 100%; height: 280px;
+      object-fit: cover; object-position: top;
+      display: block;
+    }
+    .modal-content { padding: 24px 28px 28px; overflow-y: auto; }
+
+    .modal-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .modal-actor {
+      font-style: italic; color: var(--text-dim); font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--gold-dark), transparent);
+      margin-bottom: 20px;
+    }
+
+    .detail-grid {
+      display: grid; gap: 12px;
+    }
+    .detail-row {
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem; letter-spacing: 0.1em;
+      color: var(--gold-dark); text-transform: uppercase;
+      min-width: 110px; padding-top: 2px; flex-shrink: 0;
+    }
+    .detail-value { font-size: 0.95rem; color: var(--text); line-height: 1.4; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Cinzel', serif; font-size: 0.78rem;
+      padding: 4px 12px; border-radius: 20px;
+      border: 1px solid;
+    }
+    .status-pill.alive  { border-color: var(--gold-dark); color: var(--gold); }
+    .status-pill.dead   { border-color: #555; color: #777; }
+    .status-pill::before { content: '●'; font-size: 0.5rem; }
+
+    .modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-dim); border-radius: 50%;
+      width: 34px; height: 34px; cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      z-index: 5;
+    }
+    .modal-close:hover { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+    /* ── EMPTY / ERROR ── */
+    .state-msg {
+      text-align: center; padding: 80px 24px;
+      color: var(--text-dim); font-style: italic;
+      font-size: 1.1rem;
+    }
+    .state-msg span { display: block; font-size: 3rem; margin-bottom: 16px; }
+
+    /* ── LOADING ── */
+    .spinner {
+      text-align: center; padding: 80px;
+      color: var(--gold-dark);
+    }
+    .spinner::after {
+      content: '';
+      display: inline-block; width: 36px; height: 36px;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 28px; }
+      .controls { padding: 12px 16px; }
+      main { padding: 20px 14px 48px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
+      .modal { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<header>
+  <div class="crest">⚡</div>
+  <h1>
+    Персонажи Хогвартса
+    <span>Harry Potter Universe</span>
+  </h1>
+  <div class="header-divider">
+    <div class="header-divider-icon">✦</div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Поиск по имени, актёру, палочке…" />
+  </div>
+
+  <div class="house-filters">
+    <button class="house-btn all active" data-house="">Все</button>
+    <button class="house-btn grif" data-house="Гриффиндор">🦁 Гриффиндор</button>
+    <button class="house-btn sly"  data-house="Слизерин">🐍 Слизерин</button>
+    <button class="house-btn rav" data-house="Когтевран">🦅 Когтевран</button>
+    <button class="house-btn huf" data-house="Пуффендуй">🦡 Пуффендуй</button>
+  </div>
+
+  <div class="count-badge" id="count"></div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">✕</button>
+    <img class="modal-img" id="modal-img" src="" alt="" />
+    <div class="modal-content">
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-actor" id="modal-actor"></div>
+      <div class="modal-divider"></div>
+      <div class="detail-grid" id="modal-details"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:3000/api/characters';
+
+const grid     = document.getElementById('grid');
+const countEl  = document.getElementById('count');
+const searchEl = document.getElementById('search');
+const backdrop = document.getElementById('modal-backdrop');
+
+let debounceTimer;
+
+const houseClass = {
+  'Гриффиндор': 'h-grif',
+  'Слизерин':   'h-sly',
+  'Когтевран':  'h-rav',
+  'Пуффендуй':  'h-huf',
+};
+
+// ── FETCH ──────────────────────────────────────────
+async function fetchCharacters(house = '', search = '') {
+  grid.innerHTML = '<div class="spinner"></div>';
+  const params = new URLSearchParams();
+  if (house)  params.set('house', house);
+  if (search) params.set('search', search);
+
+  try {
+    const res = await fetch(`${API}?${params}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    render(data);
+  } catch (err) {
+    grid.innerHTML = `<div class="state-msg"><span>🪄</span>Не удалось подключиться к серверу.<br><small>Убедитесь, что сервер запущен на <code>localhost:3000</code></small></div>`;
+    countEl.innerHTML = '';
+  }
+}
+
+// ── RENDER ─────────────────────────────────────────
+function render(chars) {
+  if (!chars.length) {
+    grid.innerHTML = `<div class="state-msg"><span>🔮</span>Персонажи не найдены</div>`;
+    countEl.innerHTML = '';
+    return;
+  }
+
+  countEl.innerHTML = `Найдено: <strong>${chars.length}</strong>`;
+
+  grid.innerHTML = chars.map((c, i) => {
+    const hc = houseClass[c.house] || 'h-none';
+    return `
+    <div class="card ${hc}" style="animation-delay:${i * 35}ms" data-idx="${i}" tabindex="0" role="button" aria-label="${c.name}">
+      <div class="img-wrap">
+        <img src="${c.img}" alt="${c.name}" loading="lazy" />
+        <div class="dead-overlay">
+          <span class="dead-badge ${c.alive ? 'alive' : ''}">${c.alive ? 'Жив' : 'Погиб'}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${c.name}</div>
+        <div class="card-actor">${c.actor}</div>
+        <div class="card-tags">
+          ${c.house ? `<span class="tag tag-house">${c.house}</span>` : ''}
+          <span class="tag tag-gender">${c.gender}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // card click → modal
+  grid.querySelectorAll('.card').forEach(card => {
+    const open = () => openModal(chars[+card.dataset.idx]);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+  });
+}
+
+// ── MODAL ──────────────────────────────────────────
+function openModal(c) {
+  document.getElementById('modal-img').src = c.img;
+  document.getElementById('modal-img').alt = c.name;
+  document.getElementById('modal-name').textContent = c.name;
+  document.getElementById('modal-actor').textContent = c.actor;
+
+  const rows = [
+    { label: 'Факультет',  value: c.house  || '—' },
+    { label: 'Пол',        value: c.gender || '—' },
+    { label: 'Палочка',    value: c.wand   || '—' },
+    { label: 'Статус',     value: `<span class="status-pill ${c.alive ? 'alive' : 'dead'}">${c.alive ? 'Жив' : 'Погиб'}</span>` },
+  ];
+
+  document.getElementById('modal-details').innerHTML = rows.map(r => `
+    <div class="detail-row">
+      <div class="detail-label">${r.label}</div>
+      <div class="detail-value">${r.value}</div>
+    </div>`).join('');
+
+  backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── FILTERS ────────────────────────────────────────
+let activeHouse = '';
+
+document.querySelectorAll('.house-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.house-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeHouse = btn.dataset.house;
+    fetch_debounced();
+  });
+});
+
+searchEl.addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(fetch_debounced, 320);
+});
+
+function fetch_debounced() {
+  fetchCharacters(activeHouse, searchEl.value.trim());
+}
+
+// ── INIT ───────────────────────────────────────────
+fetchCharacters();
+</script>
+</body>
+</html>
